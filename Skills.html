@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills | Adithiyha Prabhu</title>
+
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #050b16, #0b1a2f);
+      color: white;
+    }
+
+    /* Header */
+    .skills-header {
+      padding: 120px 0 70px;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(13, 202, 240, 0.25), transparent 60%);
+    }
+
+    .skills-title {
+      font-size: 55px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #0dcaf0;
+      text-shadow: 0px 0px 20px rgba(13, 202, 240, 0.8);
+    }
+
+    .skills-subtitle {
+      color: #cfd8dc;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    /* Tile Design */
+    .skill-tile {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(13, 202, 240, 0.25);
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.4);
+      transition: 0.4s;
+      height: 100%;
+    }
+
+    .skill-tile:hover {
+      transform: translateY(-10px) scale(1.03);
+      border: 1px solid rgba(13, 202, 240, 0.8);
+      box-shadow: 0px 0px 25px rgba(13, 202, 240, 0.6);
+    }
+
+    /* FIXED LOGO STYLE */
+    .skill-logo {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 15px auto;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      box-shadow: 0px 0px 15px rgba(13, 202, 240, 0.4);
+      transition: 0.3s;
+    }
+
+    .skill-tile:hover .skill-logo {
+      transform: scale(1.08);
+    }
+
+    .skill-name {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .skill-category {
+      font-size: 14px;
+      font-weight: bold;
+      color: #0dcaf0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .skill-level {
+      font-size: 14px;
+      color: #cfd8dc;
+    }
+
+    /* Section Title */
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 30px;
+      color: white;
+      text-shadow: 0px 0px 15px rgba(13, 202, 240, 0.5);
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 15px;
+      text-align: center;
+      background: black;
+      color: white;
+      font-size: 14px;
+    }
+
+    /* QUICK NAV DOTS */
+    .quick-nav {
+      position: fixed;
+      top: 50%;
+      right: 20px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+
+    .quick-nav a {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      border: 2px solid rgba(13, 202, 240, 0.5);
+      box-shadow: 0px 0px 10px rgba(13, 202, 240, 0.4);
+      transition: 0.3s;
+    }
+
+    .quick-nav a:hover {
+      background: #0dcaf0;
+      transform: scale(1.3);
+      box-shadow: 0px 0px 20px rgba(13, 202, 240, 0.9);
+    }
+
+    /* active page dot */
+    .quick-nav .active-dot {
+      background: #0dcaf0;
+      transform: scale(1.4);
+      box-shadow: 0px 0px 25px rgba(13, 202, 240, 1);
+    }
+
+    /* NAVBAR */
+    .custom-navbar {
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(13, 202, 240, 0.25);
+      box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.6);
+    }
+
+    .navbar-brand {
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .nav-link {
+      font-weight: 700;
+      margin: 0 8px;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover {
+      color: #0dcaf0 !important;
+    }
+
+    .nav-link.active {
+      color: #0dcaf0 !important;
+      text-shadow: 0px 0px 12px rgba(13, 202, 240, 0.9);
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 3px;
+      border-radius: 10px;
+      background: linear-gradient(to right, #0dcaf0, #00ffea);
+      box-shadow: 0px 0px 10px rgba(13, 202, 240, 0.8);
+    }
+
+    @media(max-width:768px) {
+      .skills-title {
+        font-size: 38px;
+      }
+
+      .quick-nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-info" href="index.html">Portfolio</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="Index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="About.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="Education.html">Education</a></li>
+          <li class="nav-item"><a class="nav-link active" href="Skills.html">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="Projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="Internships.html">Internships</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- HEADER -->
+  <section class="skills-header">
+    <div class="container">
+      <h1 class="skills-title">SKILLS DASHBOARD</h1>
+      <p class="skills-subtitle">
+        Technical Skills & Engineering Tools
+      </p>
+    </div>
+  </section>
+
+
+  <!-- PROGRAMMING SECTION -->
+  <section class="pb-5">
+    <div class="container">
+
+      <h2 class="section-title">Programming Skills</h2>
+
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="skill-tile">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+              class="skill-logo" alt="Python">
+            <p class="skill-category">Programming</p>
+            <h3 class="skill-name">Python</h3>
+            <p class="skill-level">Level: Intermediate</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="skill-tile">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg"
+              class="skill-logo" alt="C">
+            <p class="skill-category">Programming</p>
+            <h3 class="skill-name">C (Basics)</h3>
+            <p class="skill-level">Level: Beginner</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="skill-tile">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/embeddedc/embeddedc-original.svg"
+              class="skill-logo" alt="Embedded C">
+            <p class="skill-category">Programming</p>
+            <h3 class="skill-name">Embedded C</h3>
+            <p class="skill-level">Level: Intermediate</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SOFTWARE & TOOLS SECTION -->
+  <section class="pb-5">
+    <div class="container">
+
+      <h2 class="section-title">Software & Tools</h2>
+
+      <div class="row g-4">
+
+        <!-- MATLAB -->
+        <div class="col-md-4">
+          <div class="skill-tile">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/21/Matlab_Logo.png"
+              class="skill-logo" alt="MATLAB">
+            <p class="skill-category">Simulation Tool</p>
+            <h3 class="skill-name">MATLAB</h3>
+            <p class="skill-level">Level: Intermediate</p>
+          </div>
+        </div>
+
+        <!-- Arduino -->
+        <div class="col-md-4">
+          <div class="skill-tile">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg"
+              class="skill-logo" alt="Arduino IDE">
+            <p class="skill-category">IDE Tool</p>
+            <h3 class="skill-name">Arduino IDE</h3>
+            <p class="skill-level">Level: Intermediate</p>
+          </div>
+        </div>
+
+        <!-- Excel -->
+        <div class="col-md-4">
+          <div class="skill-tile">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/73/Microsoft_Excel_2013-2019_logo.svg"
+              class="skill-logo" alt="Excel">
+            <p class="skill-category">Office Tool</p>
+            <h3 class="skill-name">Excel</h3>
+            <p class="skill-level">Level: Intermediate</p>
+          </div>
+        </div>
+
+      <!-- STM32 -->
+<div class="col-md-4">
+  <div class="skill-tile">
+    <img src="https://cdn.simpleicons.org/stmicroelectronics/ffffff"
+      class="skill-logo" alt="STM32">
+    <p class="skill-category">Microcontroller</p>
+    <h3 class="skill-name">STM32CubeIDE</h3>
+    <p class="skill-level">Level: Beginner</p>
+  </div>
+</div>
+<!-- Keil -->
+<div class="col-md-4">
+  <div class="skill-tile">
+    <img src="https://cdn.simpleicons.org/arm/ffffff" 
+      class="skill-logo" alt="Keil Vision">
+    <p class="skill-category">Embedded IDE</p>
+    <h3 class="skill-name">Keil uVision</h3>
+    <p class="skill-level">Level: Beginner</p>
+  </div>
+</div>
+<!-- PowerWorld -->
+<div class="col-md-4">
+  <div class="skill-tile">
+    <img src="https://cdn-icons-png.flaticon.com/512/3106/3106900.png"
+      class="skill-logo" alt="PowerWorld Simulator">
+    <p class="skill-category">Power System</p>
+    <h3 class="skill-name">PowerWorld Simulator</h3>
+    <p class="skill-level">Level: Intermediate</p>
+  </div>
+</div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- QUICK NAV DOTS -->
+  <div class="quick-nav">
+    <a href="Index.html" title="Home"></a>
+    <a href="About.html" title="About"></a>
+    <a href="Education.html" title="Education"></a>
+    <a href="Skills.html" class="active-dot" title="Skills"></a>
+    <a href="Projects.html" title="Projects"></a>
+    <a href="Internships.html" title="Internships"></a>
+    <a href="Contact.html" title="Contact"></a>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Adithiyha Prabhu | All Rights Reserved
+  </footer>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
